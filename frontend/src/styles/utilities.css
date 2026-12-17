@@ -1,0 +1,68 @@
+/* ---- Layout ---- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.section      { padding-block: clamp(var(--sp-12), 7vw, var(--sp-24)); }
+.section--alt { background: var(--c-surface-alt); }
+
+/* ---- Type helpers ---- */
+.u-eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-med);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.u-display { font-family: var(--f-display); font-weight: var(--fw-reg); }
+.u-muted   { color: var(--c-muted); }
+.u-lead    { font-size: var(--fs-md); color: var(--c-ink-soft); max-width: 60ch; }
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: 0.85rem var(--sp-6);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-med);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  border-radius: var(--r-xs);
+  cursor: pointer;
+  transition: background var(--t-base), color var(--t-base),
+              border-color var(--t-base), opacity var(--t-base);
+}
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn--primary { background: var(--c-ink); color: var(--c-on-ink); }
+.btn--primary:hover:not(:disabled) { background: var(--c-accent-deep); }
+
+.btn--outline { background: transparent; color: var(--c-ink); border-color: var(--c-ink); }
+.btn--outline:hover:not(:disabled) { background: var(--c-ink); color: var(--c-on-ink); }
+
+.btn--ghost { padding-inline: 0; color: var(--c-ink); }
+.btn--ghost:hover:not(:disabled) { color: var(--c-accent); }
+
+.btn--block { width: 100%; }
+
+/* ---- Misc ---- */
+.u-divider { height: 1px; background: var(--c-line); border: 0; }
+
+/* Visible to screen readers, invisible on screen. */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

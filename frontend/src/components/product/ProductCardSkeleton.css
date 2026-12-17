@@ -1,0 +1,25 @@
+.pcs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--sp-8) var(--sp-6);
+}
+
+.pcs-root { display: flex; flex-direction: column; gap: var(--sp-2); }
+.pcs-media { aspect-ratio: 4 / 5; border-radius: var(--r-xs); margin-bottom: var(--sp-2); }
+.pcs-line { height: 12px; border-radius: var(--r-xs); }
+
+/* One shimmer definition for every skeleton in the app. */
+.sk {
+  background: linear-gradient(90deg, var(--c-surface-alt) 25%, #efe9e0 37%, var(--c-surface-alt) 63%);
+  background-size: 400% 100%;
+  animation: skShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skShimmer {
+  from { background-position: 100% 50%; }
+  to   { background-position: 0 50%; }
+}
+
+@media (max-width: 560px) {
+  .pcs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-3); }
+}

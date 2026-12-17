@@ -1,0 +1,60 @@
+.fgr-root { border-bottom: 1px solid var(--c-line); padding-block: var(--sp-5); }
+
+.fgr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-med);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
+
+.fgr-list { display: flex; flex-direction: column; gap: var(--sp-1); margin-top: var(--sp-4); }
+
+.fgr-opt {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  font-size: var(--fs-base);
+  color: var(--c-ink-soft);
+  cursor: pointer;
+}
+.fgr-opt:hover { color: var(--c-ink); }
+.fgr-opt.is-disabled { opacity: 0.38; cursor: not-allowed; }
+
+/* Hide the native box but keep it focusable and screen-reader visible. */
+.fgr-opt input {
+  position: absolute;
+  opacity: 0;
+  width: 0; height: 0;
+}
+
+.fgr-box {
+  flex: none;
+  width: 16px; height: 16px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-xs);
+  background: var(--c-surface);
+  transition: background var(--t-fast), border-color var(--t-fast);
+  position: relative;
+}
+.fgr-opt input:checked + .fgr-box {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+}
+.fgr-opt input:checked + .fgr-box::after {
+  content: '';
+  position: absolute;
+  left: 5px; top: 1px;
+  width: 4px; height: 9px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(42deg);
+}
+.fgr-opt input:focus-visible + .fgr-box { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+
+.fgr-label { flex: 1 1 auto; }
+.fgr-count { font-size: var(--fs-xs); color: var(--c-muted-light); }

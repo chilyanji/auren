@@ -1,0 +1,30 @@
+.sh-root {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  margin-bottom: var(--sp-10);
+}
+
+.sh-title { margin-top: var(--sp-3); }
+
+.sh-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: none;
+  padding-bottom: 3px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-med);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--c-line);
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+.sh-link:hover { color: var(--c-accent); border-bottom-color: var(--c-accent); }
+.sh-link svg { transition: transform var(--t-base); }
+.sh-link:hover svg { transform: translateX(3px); }
+
+@media (max-width: 560px) {
+  .sh-root { flex-direction: column; align-items: flex-start; gap: var(--sp-4); }
+}

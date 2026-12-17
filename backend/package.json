@@ -1,0 +1,50 @@
+{
+  "name": "perfume-store-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "seed": "node src/scripts/seed.js",
+    "create-admin": "node src/scripts/createAdmin.js",
+    "ensure-indexes": "node src/scripts/ensureIndexes.js",
+    "expire-orders": "node src/scripts/expireOrders.js",
+    "clean-uploads": "node src/scripts/cleanUploads.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "mongodb-memory-server": "^12.0.0",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "express-validator": "^7.3.2",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.0",
+    "morgan": "^1.12.1",
+    "multer": "^2.5.0",
+    "razorpay": "^2.9.8",
+    "slugify": "^1.6.9"
+  },
+  "overrides": {
+    "nodemon": {
+      "minimatch": "^11.0.13"
+    }
+  }
+}

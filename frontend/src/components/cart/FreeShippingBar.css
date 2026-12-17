@@ -1,0 +1,20 @@
+.fsb-root {
+  padding: var(--sp-4);
+  background: var(--c-surface-alt);
+  border-radius: var(--r-xs);
+  margin-bottom: var(--sp-5);
+}
+.fsb-root.is-done { background: #f0f6f2; }
+
+.fsb-text {
+  display: flex; align-items: center; gap: var(--sp-2);
+  font-size: var(--fs-sm); color: var(--c-ink-soft);
+  margin-bottom: var(--sp-3);
+}
+.fsb-text svg { color: var(--c-accent); flex: none; }
+.fsb-root.is-done .fsb-text { color: var(--c-success); }
+.fsb-root.is-done .fsb-text svg { color: var(--c-success); }
+
+.fsb-track { height: 3px; background: var(--c-line); border-radius: var(--r-pill); overflow: hidden; }
+.fsb-fill { display: block; height: 100%; background: var(--c-accent); transition: width var(--t-slow); }
+.fsb-root.is-done .fsb-fill { background: var(--c-success); }

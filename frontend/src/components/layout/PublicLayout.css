@@ -1,0 +1,8 @@
+.pl-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Pushes the footer to the bottom on short pages (404, empty cart). */
+.pl-main { flex: 1 1 auto; }

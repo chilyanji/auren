@@ -1,0 +1,74 @@
+.db-root {
+  background: var(--c-ink);
+  color: var(--c-on-ink);
+  background-image: radial-gradient(760px 420px at 12% 10%, rgba(154, 107, 63, 0.26), transparent 64%);
+}
+
+.db-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: var(--sp-16);
+  align-items: center;
+  padding-block: clamp(var(--sp-16), 9vw, var(--sp-24));
+}
+
+.db-eyebrow { color: var(--c-accent); }
+
+.db-title {
+  font-size: var(--fs-3xl);
+  margin-top: var(--sp-4);
+}
+
+.db-lead {
+  font-size: var(--fs-md);
+  color: var(--c-on-ink-muted);
+  max-width: 40ch;
+  margin-top: var(--sp-5);
+}
+
+/* .btn--primary is dark-on-light; invert it for this dark band. */
+.db-cta {
+  margin-top: var(--sp-8);
+  background: var(--c-accent);
+  color: #fff;
+}
+.db-cta:hover { background: #fff; color: var(--c-ink); }
+
+.db-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+
+.db-step {
+  display: flex;
+  gap: var(--sp-5);
+  padding-bottom: var(--sp-8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.db-step:last-child { padding-bottom: 0; border-bottom: none; }
+
+.db-step-n {
+  flex: none;
+  font-family: var(--f-display);
+  font-size: var(--fs-xl);
+  color: var(--c-accent);
+  line-height: 1;
+  padding-top: 2px;
+}
+
+.db-step-title {
+  font-size: var(--fs-lg);
+  color: var(--c-on-ink);
+}
+
+.db-step-body {
+  font-size: var(--fs-sm);
+  color: var(--c-on-ink-muted);
+  margin-top: var(--sp-2);
+  max-width: 46ch;
+}
+
+@media (max-width: 960px) {
+  .db-inner { grid-template-columns: 1fr; gap: var(--sp-12); }
+}

@@ -1,0 +1,48 @@
+.vs-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--sp-3);
+}
+.vs-hint { font-size: var(--fs-xs); color: var(--c-muted); }
+
+.vs-options { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+
+.vs-opt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 108px;
+  padding: var(--sp-3) var(--sp-4);
+  text-align: left;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-xs);
+  background: var(--c-surface);
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+.vs-opt:hover:not(:disabled) { border-color: var(--c-ink); }
+.vs-opt.is-selected { border-color: var(--c-ink); background: var(--c-ink); color: var(--c-on-ink); }
+
+/* Diagonal strike communicates "unavailable" faster than grey text alone. */
+.vs-opt.is-out {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-image: linear-gradient(
+    to top left,
+    transparent calc(50% - 0.5px), var(--c-line) 50%, transparent calc(50% + 0.5px)
+  );
+}
+
+.vs-size  { font-size: var(--fs-base); font-weight: var(--fw-med); }
+.vs-price { font-size: var(--fs-sm); opacity: 0.8; }
+
+.vs-flag {
+  font-size: 10px;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+.vs-flag--low { color: var(--c-sale); }
+.vs-opt.is-selected .vs-flag--low { color: #e8a090; }

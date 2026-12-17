@@ -1,0 +1,5 @@
+.bc-root ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.bc-root li { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.bc-root { font-size: var(--fs-xs); color: var(--c-muted); }
+.bc-root a:hover { color: var(--c-ink); }
+.bc-root [aria-current='page'] { color: var(--c-ink); }

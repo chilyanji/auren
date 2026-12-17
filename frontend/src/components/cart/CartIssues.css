@@ -1,0 +1,14 @@
+.ci-root { display: flex; flex-direction: column; gap: var(--sp-2); margin-bottom: var(--sp-5); }
+
+.ci-item {
+  display: flex; align-items: flex-start; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  font-size: var(--fs-sm);
+  border-radius: var(--r-xs);
+  border: 1px solid;
+}
+.ci-item svg { flex: none; margin-top: 1px; }
+
+.ci-item.is-warn { background: #fbf1ee; border-color: #f0d4cc; color: #8c3326; }
+.ci-item.is-note { background: var(--c-accent-soft); border-color: #e6d3bf; color: var(--c-accent-deep); }
+.ci-item.is-good { background: #f0f6f2; border-color: #cfe3d7; color: var(--c-success); }

@@ -1,0 +1,159 @@
+.pc-root {
+  display: flex;
+  flex-direction: column;
+  group: card;
+}
+
+/* ---- Media ---- */
+.pc-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--c-surface-alt);
+  border-radius: var(--r-xs);
+}
+
+.pc-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow);
+}
+.pc-root:hover .pc-img { transform: scale(1.035); }
+
+.pc-root.is-out .pc-img { opacity: 0.55; filter: grayscale(0.35); }
+
+/* ---- Badges ---- */
+.pc-badges {
+  position: absolute;
+  top: var(--sp-3);
+  left: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  align-items: flex-start;
+}
+
+.pc-badge {
+  padding: 4px var(--sp-2);
+  font-size: 10px;
+  font-weight: var(--fw-med);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  line-height: 1.6;
+  background: var(--c-surface);
+  color: var(--c-ink);
+  border-radius: var(--r-xs);
+}
+.pc-badge--sale { background: var(--c-sale); color: #fff; }
+.pc-badge--out  { background: var(--c-ink);  color: var(--c-on-ink); }
+
+/* ---- Wishlist ---- */
+.pc-wish {
+  position: absolute;
+  top: var(--sp-3);
+  right: var(--sp-3);
+  width: 34px; height: 34px;
+  display: grid;
+  place-items: center;
+  background: var(--c-surface);
+  color: var(--c-ink-soft);
+  border-radius: var(--r-pill);
+  box-shadow: var(--sh-sm);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity var(--t-base), transform var(--t-base), color var(--t-fast);
+}
+.pc-root:hover .pc-wish,
+.pc-wish:focus-visible { opacity: 1; transform: translateY(0); }
+.pc-wish:hover { color: var(--c-sale); }
+.pc-wish.is-on { opacity: 1; transform: none; color: var(--c-sale); }
+
+/* ---- Size strip ---- */
+.pc-sizes {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  background: linear-gradient(to top, rgba(255,255,255,0.96), rgba(255,255,255,0));
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform var(--t-base), opacity var(--t-base);
+}
+.pc-root:hover .pc-sizes { transform: translateY(0); opacity: 1; }
+
+.pc-size {
+  padding: 3px var(--sp-3);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-xs);
+}
+
+/* ---- Body ---- */
+.pc-body { padding-top: var(--sp-4); }
+
+.pc-brand {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-med);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.pc-name {
+  font-size: var(--fs-lg);
+  margin-top: var(--sp-2);
+  transition: color var(--t-fast);
+}
+.pc-root:hover .pc-name { color: var(--c-accent-deep); }
+
+.pc-meta {
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+  margin-top: var(--sp-1);
+}
+.pc-dot { margin-inline: 6px; }
+
+.pc-price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+.pc-price-now { font-size: var(--fs-md); font-weight: var(--fw-med); }
+.pc-price-was {
+  font-size: var(--fs-sm);
+  color: var(--c-muted-light);
+  text-decoration: line-through;
+}
+
+.pc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+.pc-rating { display: inline-flex; align-items: center; gap: 4px; }
+.pc-star { color: var(--c-accent); }
+.pc-rating em { font-style: normal; color: var(--c-muted-light); }
+
+.pc-sample {
+  padding: 2px var(--sp-2);
+  background: var(--c-accent-soft);
+  color: var(--c-accent-deep);
+  border-radius: var(--r-xs);
+  letter-spacing: 0.03em;
+}
+
+/* Touch devices have no hover — reveal the controls permanently. */
+@media (hover: none) {
+  .pc-wish  { opacity: 1; transform: none; }
+  .pc-sizes { display: none; }
+}

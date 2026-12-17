@@ -1,0 +1,23 @@
+.pg-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  margin-top: var(--sp-16);
+}
+
+.pg-btn {
+  min-width: 38px; height: 38px;
+  display: grid;
+  place-items: center;
+  padding-inline: var(--sp-2);
+  font-size: var(--fs-sm);
+  border: 1px solid transparent;
+  border-radius: var(--r-xs);
+  transition: border-color var(--t-fast), background var(--t-fast), color var(--t-fast);
+}
+.pg-btn:hover:not(:disabled):not(.is-current) { border-color: var(--c-line); }
+.pg-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.pg-btn.is-current { background: var(--c-ink); color: var(--c-on-ink); }
+
+.pg-gap { padding-inline: var(--sp-2); color: var(--c-muted-light); }

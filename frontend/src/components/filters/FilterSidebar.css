@@ -1,0 +1,3 @@
+.fs-root { width: 100%; }
+.fs-root .fgr-root:first-child { padding-top: 0; }
+.fs-root .fgr-root:last-child  { border-bottom: none; }

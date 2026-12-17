@@ -1,0 +1,52 @@
+.fg-root {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-4);
+}
+
+.fg-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--sp-1);
+  min-height: 170px;
+  padding: var(--sp-5);
+  background: var(--tile-bg);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  transition: transform var(--t-base), box-shadow var(--t-base);
+}
+.fg-tile:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+
+/* Soft blot in the family's own colour, top-right. */
+.fg-mark {
+  position: absolute;
+  top: -42px; right: -42px;
+  width: 130px; aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--tile-fg);
+  opacity: 0.16;
+  transition: transform var(--t-slow), opacity var(--t-base);
+}
+.fg-tile:hover .fg-mark { transform: scale(1.22); opacity: 0.24; }
+
+.fg-label {
+  position: relative;
+  font-family: var(--f-display);
+  font-size: var(--fs-xl);
+  color: var(--tile-fg);
+}
+
+.fg-note {
+  position: relative;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+  opacity: 0.85;
+}
+
+@media (max-width: 560px) {
+  .fg-root { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+  .fg-tile { min-height: 132px; padding: var(--sp-4); }
+  .fg-note { display: none; }
+}

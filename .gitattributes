@@ -1,0 +1,18 @@
+# Store text with LF in the repository. Git for Windows checks it out with
+# CRLF (core.autocrlf=true, its installer default), so editors on Windows
+# see no difference, and Linux (Render, GitHub Actions) gets LF.
+* text=auto
+
+# PowerShell scripts stay CRLF everywhere: Windows PowerShell 5.1 expects it.
+*.ps1 text eol=crlf
+
+# Binary files: never touch line endings or try to diff them.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.zip binary

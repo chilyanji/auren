@@ -1,0 +1,143 @@
+/* ============================================================
+   Help, policy and editorial pages (Phase 12b)
+   ============================================================ */
+
+.cp-head {
+  max-width: 46rem;
+  margin-block: var(--sp-6) var(--sp-12);
+}
+.cp-head h1 { margin-top: var(--sp-3); }
+.cp-intro { margin-top: var(--sp-5); }
+.cp-updated {
+  margin-top: var(--sp-4);
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+/* ---- Two columns with a sticky table of contents on wide screens ---- */
+.cp-body { display: block; }
+.cp-body.has-toc {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: var(--sp-16);
+  align-items: start;
+}
+
+.cp-toc {
+  position: sticky;
+  top: calc(var(--header-h) + var(--sp-6));
+  padding-left: var(--sp-4);
+  border-left: 1px solid var(--c-line);
+}
+.cp-toc ol { list-style: none; padding: 0; margin-top: var(--sp-3); display: grid; gap: var(--sp-2); }
+.cp-toc a { font-size: var(--fs-sm); color: var(--c-ink-soft); }
+.cp-toc a:hover { color: var(--c-accent-deep); }
+
+@media (max-width: 900px) {
+  .cp-body.has-toc { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .cp-toc { position: static; padding: var(--sp-5); border: 1px solid var(--c-line); border-radius: var(--r-sm); }
+}
+
+/* ---- Prose ---- */
+.cp-prose { max-width: 46rem; }
+.cp-section + .cp-section { margin-top: var(--sp-12); }
+.cp-prose h2 { font-size: var(--fs-2xl); margin-bottom: var(--sp-4); }
+.cp-prose h3 {
+  font-family: var(--f-body);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-med);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  margin-block: var(--sp-6) var(--sp-2);
+}
+.cp-prose p,
+.cp-prose ul,
+.cp-prose ol,
+.cp-prose dl,
+.cp-prose table { color: var(--c-ink-soft); }
+.cp-prose p + p,
+.cp-prose p + ul,
+.cp-prose ul + p,
+.cp-prose p + ol,
+.cp-prose ol + p,
+.cp-prose * + .cp-note,
+.cp-prose .cp-note + * { margin-top: var(--sp-4); }
+
+.cp-prose ul,
+.cp-prose ol:not(.cp-steps) { padding-left: 1.25rem; display: grid; gap: var(--sp-2); }
+.cp-prose ul { list-style: disc; }
+.cp-prose ol { list-style: decimal; }
+.cp-prose li::marker { color: var(--c-accent); }
+
+/* Inline links must not rely on colour alone (WCAG 1.4.1). */
+.cp-prose a,
+.cp-note a {
+  color: var(--c-accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+.cp-prose a:hover { color: var(--c-ink); }
+
+.cp-prose strong { font-weight: var(--fw-med); color: var(--c-ink); }
+
+/* Key/value facts: addresses, grievance officer, fees. */
+.cp-facts {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: var(--sp-2) var(--sp-5);
+  margin-top: var(--sp-4);
+}
+.cp-facts dt { font-size: var(--fs-sm); color: var(--c-muted); }
+.cp-facts dd { margin: 0; color: var(--c-ink); }
+@media (max-width: 560px) {
+  .cp-facts { grid-template-columns: 1fr; gap: 0; }
+  .cp-facts dd + dt { margin-top: var(--sp-3); }
+}
+
+/* Tables (fragrance guide). Scrolls sideways on narrow screens instead
+   of squashing the columns. */
+.cp-table-wrap { overflow-x: auto; margin-top: var(--sp-5); }
+.cp-prose table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.cp-prose th,
+.cp-prose td { text-align: left; padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--c-line); vertical-align: top; }
+.cp-prose th { font-weight: var(--fw-med); color: var(--c-ink); background: var(--c-surface-alt); }
+.cp-prose caption { caption-side: top; text-align: left; font-size: var(--fs-sm); color: var(--c-muted); padding-bottom: var(--sp-2); }
+
+/* Callouts */
+.cp-note {
+  padding: var(--sp-4) var(--sp-5);
+  border-left: 3px solid var(--c-accent);
+  background: var(--c-accent-soft);
+  color: var(--c-ink);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+.cp-note--warn { border-left-color: var(--c-sale); background: #f8ece9; }
+
+/* Numbered how-to steps */
+.cp-steps { list-style: none; padding: 0; counter-reset: step; display: grid; gap: var(--sp-4); margin-top: var(--sp-4); }
+.cp-steps li { counter-increment: step; position: relative; padding-left: 2.75rem; }
+.cp-steps li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 1.9rem; height: 1.9rem;
+  display: grid; place-items: center;
+  border: 1px solid var(--c-accent);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  color: var(--c-accent-deep);
+}
+
+/* Contact cards */
+.cp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--sp-4); margin-top: var(--sp-5); }
+.cp-card {
+  padding: var(--sp-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-sm);
+}
+.cp-card h3 { margin-top: 0; }
+.cp-card p { font-size: var(--fs-sm); }
+.cp-card .cp-card-value { color: var(--c-ink); font-size: var(--fs-base); word-break: break-word; }
+
+.cp-cta { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-6); }

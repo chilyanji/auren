@@ -1,0 +1,32 @@
+.af-root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-6);
+}
+
+.af-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 5px var(--sp-3);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.03em;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+.af-chip:hover { border-color: var(--c-sale); color: var(--c-sale); }
+
+.af-clear {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-muted);
+  margin-left: var(--sp-2);
+  border-bottom: 1px solid var(--c-line);
+  padding-bottom: 2px;
+}
+.af-clear:hover { color: var(--c-ink); border-bottom-color: var(--c-ink); }

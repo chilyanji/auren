@@ -1,0 +1,24 @@
+.ab-root {
+  height: var(--announce-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-ink);
+  color: var(--c-on-ink);
+  overflow: hidden;
+}
+
+.ab-track { display: flex; align-items: center; gap: var(--sp-10); }
+
+.ab-item {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-light);
+  letter-spacing: var(--ls-wide);
+  white-space: nowrap;
+}
+
+/* Show one message at a time on narrow screens rather than squashing three. */
+@media (max-width: 1100px) {
+  .ab-item:not(:first-child) { display: none; }
+  .ab-item:first-child { letter-spacing: var(--ls-normal); }
+}

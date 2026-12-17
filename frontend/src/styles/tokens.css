@@ -1,0 +1,102 @@
+/* ============================================================
+   Design tokens — single source of truth for the visual language.
+   Change a value here and it propagates to every component.
+   ============================================================ */
+
+:root {
+  /* ---- Neutrals: warm, not grey. Cool greys read "tech", not "perfume". ---- */
+  --c-ink:          #171412;   /* primary text, inverse surfaces */
+  --c-ink-soft:     #4a4440;   /* secondary text */
+  /* Phase 12b: both darkened to meet WCAG AA (4.5:1) for small text on
+     every light surface. Were #8a8178 (3.6:1) and #b5aca2 (2.1:1). */
+  --c-muted:        #6b635c;   /* captions, meta */
+  --c-muted-light:  #756d65;   /* struck prices, counts, placeholders */
+  --c-line:         #e6ded4;   /* hairline borders */
+  --c-line-soft:    #f0ebe4;   /* subtle dividers */
+  --c-bg:           #fbf9f6;   /* page background (bone) */
+  --c-surface:      #ffffff;   /* cards, panels */
+  --c-surface-alt:  #f5f1ea;   /* alternating sections */
+
+  /* ---- Accent: brass / warm amber. Reads as oud, resin, gold cap. ---- */
+  /* Phase 12b: a touch deeper than the original #9a6b3f (4.4:1) so brass
+     text passes AA on the bone and alternate backgrounds. */
+  --c-accent:       #91653b;
+  --c-accent-deep:  #6f4a2d;
+  --c-accent-soft:  #f3e9df;
+
+  /* ---- Status ---- */
+  --c-sale:         #a33a2a;
+  --c-success:      #2f6b4f;
+
+  /* ---- On dark surfaces ---- */
+  --c-on-ink:       #f3ece3;
+  --c-on-ink-muted: #9c9289;
+
+  /* ---- Type families ---- */
+  --f-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --f-body:    'Jost', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* ---- Type scale. clamp() on display sizes = responsive with no media query. ---- */
+  --fs-xs:   0.75rem;      /* 12px — uppercase labels */
+  --fs-sm:   0.8125rem;    /* 13px — meta, captions */
+  --fs-base: 0.9375rem;    /* 15px — body. 16px reads heavy in Jost. */
+  --fs-md:   1.0625rem;    /* 17px — lead paragraphs */
+  --fs-lg:   1.25rem;
+  --fs-xl:   1.5rem;
+  --fs-2xl:  clamp(1.75rem, 3vw,   2.25rem);
+  --fs-3xl:  clamp(2.25rem, 4.5vw, 3.25rem);
+  --fs-4xl:  clamp(2.75rem, 6vw,   4.5rem);
+
+  /* ---- Weight, tracking, leading ---- */
+  --fw-light: 300;
+  --fw-reg:   400;
+  --fw-med:   500;
+  --fw-semi:  600;
+
+  --ls-tight:  -0.015em;
+  --ls-wide:    0.08em;
+  --ls-wider:   0.18em;   /* uppercase eyebrow labels */
+
+  --lh-tight: 1.12;
+  --lh-snug:  1.35;
+  --lh-base:  1.65;
+
+  /* ---- Spacing: 4px base grid ---- */
+  --sp-1: 0.25rem;   --sp-2:  0.5rem;   --sp-3:  0.75rem;
+  --sp-4: 1rem;      --sp-5:  1.25rem;  --sp-6:  1.5rem;
+  --sp-8: 2rem;      --sp-10: 2.5rem;   --sp-12: 3rem;
+  --sp-16: 4rem;     --sp-20: 5rem;     --sp-24: 6rem;
+
+  /* ---- Layout ---- */
+  --container:     1320px;
+  --container-pad: clamp(1rem, 4vw, 3rem);
+  --header-h:      76px;
+  --announce-h:    36px;
+
+  /* ---- Radius: deliberately small. Rounded corners read "app", not "atelier". ---- */
+  --r-xs:   2px;
+  --r-sm:   3px;
+  --r-md:   6px;
+  --r-pill: 999px;
+
+  /* ---- Elevation: barely perceptible ---- */
+  --sh-sm: 0 1px 2px  rgba(23, 20, 18, 0.04);
+  --sh-md: 0 4px 16px rgba(23, 20, 18, 0.06);
+  --sh-lg: 0 12px 40px rgba(23, 20, 18, 0.10);
+
+  /* ---- Motion ---- */
+  --t-fast: 140ms ease;
+  --t-base: 240ms cubic-bezier(0.33, 0, 0.2, 1);
+  --t-slow: 420ms cubic-bezier(0.33, 0, 0.2, 1);
+
+  /* ---- Stacking order. Never write a raw z-index anywhere else. ---- */
+  --z-dropdown: 100;
+  --z-header:   200;
+  --z-drawer:   300;
+  --z-modal:    400;
+  --z-toast:    500;
+}
+
+@media (max-width: 860px) {
+  :root { --header-h: 62px; }
+}

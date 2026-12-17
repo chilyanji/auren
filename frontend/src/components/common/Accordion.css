@@ -1,0 +1,22 @@
+.ac-root { border-bottom: 1px solid var(--c-line); }
+
+.ac-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-block: var(--sp-5);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-med);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
+
+.ac-body {
+  padding-bottom: var(--sp-5);
+  font-size: var(--fs-base);
+  color: var(--c-ink-soft);
+}
+.ac-body dl { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); }
+.ac-body dt { color: var(--c-muted); font-size: var(--fs-sm); }
+.ac-body dd { font-size: var(--fs-sm); }

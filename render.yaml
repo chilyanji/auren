@@ -1,0 +1,76 @@
+# Render Blueprint: the whole Sillage platform as ONE web service.
+#
+# One Node process serves the shop, the admin and the API from a single
+# address (https://<name>.onrender.com), so the login cookie is first-party
+# and there is no CORS to configure.
+#
+# Create it: Render Dashboard > New > Blueprint > pick this repository.
+# Render asks for MONGO_URI (the only "sync: false" value) once, on
+# creation. Change or add values later under the service's Environment tab.
+#
+# Full walkthrough: docs/DEPLOYMENT.md
+
+services:
+  - type: web
+    name: sillage                 # the address becomes sillage.onrender.com if the name is free
+    runtime: node
+    plan: free                    # sleeps after 15 idle minutes; see docs/DEPLOYMENT.md
+    region: singapore             # nearest Render region to India; cannot be changed later
+    branch: main
+
+    # Deploy only after the GitHub Actions checks (tests + build) pass.
+    autoDeployTrigger: checksPass
+
+    # NODE_ENV=production makes "npm ci" skip devDependencies. The frontend
+    # needs Vite (a devDependency) to build, hence --include=dev there.
+    buildCommand: >-
+      cd backend && npm ci --omit=dev &&
+      cd ../frontend && npm ci --include=dev && npm run build
+
+    # node directly (not npm start) so Render's SIGTERM reaches the server
+    # and it shuts down cleanly on every deploy.
+    startCommand: node backend/src/server.js
+
+    # Not rate limited, and answers 503 while the database is unreachable,
+    # so a deploy that cannot reach MongoDB never replaces a working one.
+    healthCheckPath: /api/health
+
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+
+      # Atlas connection string for the LIVE database, e.g.
+      # mongodb+srv://sillage_app:<password>@cluster0.xxxxx.mongodb.net/sillage_prod?retryWrites=true&w=majority
+      - key: MONGO_URI
+        sync: false
+
+      # Render generates a random 256-bit value once. Never commit it.
+      - key: JWT_SECRET
+        generateValue: true
+
+      # SITE_URL and CLIENT_URL are deliberately absent: the app falls back
+      # to RENDER_EXTERNAL_URL, which Render sets to this service's own
+      # https://<name>.onrender.com address. Add both in the Environment tab
+      # when a custom domain arrives (docs/DEPLOYMENT.md, step 8).
+
+      # Render's edge is Cloudflare, which sets this header to the
+      # visitor's real IP; rate limits key on it.
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
+
+      # Render's free disk is wiped on every restart: keep photos in MongoDB.
+      - key: UPLOAD_STORAGE
+        value: mongo
+
+      # Shop and API share one origin, so Lax is right.
+      - key: COOKIE_SAMESITE
+        value: lax
+
+      - key: CSP_MODE
+        value: enforce
+
+      # Online payment: add RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET and
+      # RAZORPAY_WEBHOOK_SECRET in the Environment tab when the client's
+      # Razorpay account is ready. Until then the checkout offers COD only.

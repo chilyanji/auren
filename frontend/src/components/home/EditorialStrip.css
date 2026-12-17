@@ -1,0 +1,42 @@
+.es-root {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--sp-4);
+}
+
+.es-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-8) var(--sp-6);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-sm);
+  transition: border-color var(--t-base), transform var(--t-base), box-shadow var(--t-base);
+}
+.es-card:hover {
+  border-color: var(--c-accent);
+  transform: translateY(-3px);
+  box-shadow: var(--sh-md);
+}
+
+.es-title { font-size: var(--fs-lg); }
+
+.es-body {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+  flex: 1 1 auto;   /* pushes the CTA to the bottom so cards align */
+}
+
+.es-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-med);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-accent-deep);
+}
+.es-cta svg { transition: transform var(--t-base); }
+.es-card:hover .es-cta svg { transform: translate(2px, -2px); }

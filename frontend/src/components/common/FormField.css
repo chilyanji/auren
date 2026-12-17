@@ -1,0 +1,37 @@
+.ff-root { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+.ff-label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-med);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.ff-control { position: relative; display: flex; align-items: center; }
+
+.ff-input {
+  width: 100%;
+  padding: 0.8rem var(--sp-4);
+  font-size: var(--fs-base);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-xs);
+  outline: none;
+  transition: border-color var(--t-fast);
+}
+.ff-input:focus { border-color: var(--c-ink); }
+.ff-input::placeholder { color: var(--c-muted-light); }
+.ff-root.has-error .ff-input { border-color: var(--c-sale); }
+
+.ff-reveal {
+  position: absolute;
+  right: var(--sp-3);
+  display: grid;
+  place-items: center;
+  color: var(--c-muted);
+}
+.ff-reveal:hover { color: var(--c-ink); }
+
+.ff-error { font-size: var(--fs-sm); color: var(--c-sale); }
+.ff-hint  { font-size: var(--fs-sm); color: var(--c-muted); }

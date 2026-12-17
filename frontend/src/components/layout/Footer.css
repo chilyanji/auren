@@ -1,0 +1,107 @@
+.ft-root { background: var(--c-ink); color: var(--c-on-ink); }
+
+/* ---- Assurance strip ---- */
+.ft-assurance { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.ft-assurance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-8);
+  padding-block: var(--sp-8);
+}
+.ft-assurance-item { display: flex; gap: var(--sp-4); align-items: flex-start; }
+.ft-assurance-item svg { color: var(--c-accent); flex: none; margin-top: 2px; }
+.ft-assurance-title {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-med);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
+.ft-assurance-body {
+  font-size: var(--fs-sm);
+  color: var(--c-on-ink-muted);
+  margin-top: var(--sp-1);
+}
+
+/* ---- Main ---- */
+.ft-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr);
+  gap: var(--sp-16);
+  padding-block: var(--sp-16);
+}
+
+.ft-tagline {
+  font-size: var(--fs-sm);
+  color: var(--c-on-ink-muted);
+  margin-top: var(--sp-2);
+}
+
+.ft-news { margin-top: var(--sp-8); max-width: 360px; }
+.ft-news .u-eyebrow { color: var(--c-on-ink-muted); display: block; margin-bottom: var(--sp-3); }
+.ft-news-row { display: flex; gap: var(--sp-2); }
+.ft-news-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.85rem var(--sp-4);
+  font-size: var(--fs-sm);
+  color: var(--c-on-ink);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--r-xs);
+  outline: none;
+}
+.ft-news-input:focus { border-color: var(--c-accent); }
+.ft-news-input::placeholder { color: var(--c-on-ink-muted); }
+/* Override the dark-on-dark default of .btn--primary inside the footer. */
+.ft-news .btn--primary { background: var(--c-accent); color: #fff; }
+.ft-news .btn--primary:hover { background: var(--c-accent-deep); }
+
+.ft-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+  margin-top: var(--sp-8);
+}
+.ft-social a {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-on-ink-muted);
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+.ft-social a:hover { color: var(--c-accent); border-bottom-color: var(--c-accent); }
+
+.ft-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-8);
+}
+/* Two classes so it beats .u-eyebrow (utilities.css loads later and would
+   otherwise paint light-surface grey onto the dark footer). */
+.ft-root .ft-links-title { color: var(--c-on-ink-muted); margin-bottom: var(--sp-4); }
+.ft-links ul { display: flex; flex-direction: column; gap: var(--sp-3); }
+.ft-link { font-size: var(--fs-sm); color: var(--c-on-ink); opacity: 0.8; }
+.ft-link:hover { opacity: 1; color: var(--c-accent); }
+
+/* ---- Legal ---- */
+.ft-legal { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.ft-legal-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-block: var(--sp-6);
+  font-size: var(--fs-xs);
+  color: var(--c-on-ink-muted);
+}
+
+@media (max-width: 900px) {
+  .ft-assurance-grid { grid-template-columns: 1fr; gap: var(--sp-5); }
+  .ft-main { grid-template-columns: 1fr; gap: var(--sp-12); }
+}
+
+@media (max-width: 560px) {
+  .ft-links { grid-template-columns: 1fr 1fr; gap: var(--sp-8) var(--sp-4); }
+}

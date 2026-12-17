@@ -1,0 +1,12 @@
+.sp-wrap { display: grid; place-items: center; padding: var(--sp-8); }
+.sp-wrap.is-full { min-height: 60vh; }
+
+.sp-ring {
+  width: 26px; height: 26px;
+  border: 1.5px solid var(--c-line);
+  border-top-color: var(--c-accent);
+  border-radius: 50%;
+  animation: spRotate 700ms linear infinite;
+}
+
+@keyframes spRotate { to { transform: rotate(360deg); } }

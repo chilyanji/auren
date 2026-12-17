@@ -1,0 +1,28 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+build/
+coverage/
+
+# Secrets: every .env file except the documented examples
+.env
+.env.*
+!.env.example
+*.local
+
+# Uploaded product photos are data, not source
+backend/uploads/
+
+# Local leftovers that must never reach a public repository
+backend/_backup/
+*.zip
+
+# Logs, OS and editor files
+*.log
+logs/
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
