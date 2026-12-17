@@ -19,6 +19,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import mongoose from 'mongoose';
@@ -45,6 +46,10 @@ const PNG_1PX = Buffer.from(
   'base64',
 );
 
+/* import() needs a URL. A plain path works on Linux but not on Windows,
+   where "D:\..." reads as a URL with the scheme "d:". */
+const importable = (...parts) => JSON.stringify(pathToFileURL(path.join(BACKEND, ...parts)).href);
+
 /** Child-process env: nothing from the parent except what Node needs. */
 const baseEnv = (vars) => ({
   PATH: process.env.PATH,
@@ -57,7 +62,7 @@ describe('Configuration (child process)', () => {
   const load = (vars) => {
     const r = spawnSync(process.execPath, [
       '--input-type=module', '-e',
-      `const { env } = await import(${JSON.stringify(path.join(BACKEND, 'src/config/env.js'))});
+      `const { env } = await import(${importable('src', 'config', 'env.js')});
        console.log(JSON.stringify({
          ip: env.clientIpHeader, up: env.uploadStorage, fe: env.serveFrontend,
          dist: env.frontendDist, csp: env.cspMode, idx: env.ensureIndexesOnStart,
@@ -140,7 +145,7 @@ describe('Shop served by the production app (child process)', () => {
   const startProd = (vars = {}) => new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [
       '--input-type=module', '-e',
-      `const { default: app } = await import(${JSON.stringify(path.join(BACKEND, 'src/app.js'))});
+      `const { default: app } = await import(${importable('src', 'app.js')});
        const s = app.listen(0, '127.0.0.1', () => console.log('PORT=' + s.address().port));`,
     ], {
       env: baseEnv({

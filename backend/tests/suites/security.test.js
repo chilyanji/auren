@@ -12,6 +12,7 @@ import { spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import supertest from 'supertest';
@@ -322,7 +323,8 @@ describe('Security (Phase 12c)', () => {
     const loadEnv = (vars, print = 'JSON.stringify({ t: env.trustProxy, s: env.cookieSameSite })') => {
       const r = spawnSync(process.execPath, [
         '--input-type=module', '-e',
-        `const { env } = await import(${JSON.stringify(path.resolve('src/config/env.js'))}); console.log(${print});`,
+        // A file:// URL: import() rejects a plain Windows path ("D:\...").
+        `const { env } = await import(${JSON.stringify(pathToFileURL(path.resolve('src/config/env.js')).href)}); console.log(${print});`,
       ], {
         env: { PATH: process.env.PATH, SYSTEMROOT: process.env.SYSTEMROOT, MONGO_URI: 'mongodb://x', ...vars },
         encoding: 'utf8',
